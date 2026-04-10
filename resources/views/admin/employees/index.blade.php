@@ -19,7 +19,12 @@
                     <input type="file" name="file" class="form-control d-inline w-auto" accept=".xlsx,.xls" required>
                     <button type="submit" class="btn btn-primary">Импорт из Excel</button>
                 </form>
-                <a href="{{ route('admin.logout') }}" class="btn btn-outline-danger">Logout</a>
+                <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger">
+                        Logout
+                    </button>
+                </form>
             </div>
         </div>
 
