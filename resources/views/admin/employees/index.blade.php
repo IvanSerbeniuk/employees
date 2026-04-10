@@ -67,7 +67,8 @@
         </div>
 
         <!-- Table -->
-        <table class="table table-hover table-bordered mt-3">
+        <div class="table-wrapper" style="height: 518px">
+            <table class="table table-hover table-bordered mt-3">
             <thead class="table-dark">
             <tr>
                 <th width="40"><input type="checkbox" onclick="toggleAll(this)"></th>
@@ -108,6 +109,7 @@
             @endforelse
             </tbody>
         </table>
+        </div>
 
         <!-- Pagination -->
         <div class="d-flex justify-content-between align-items-center">
