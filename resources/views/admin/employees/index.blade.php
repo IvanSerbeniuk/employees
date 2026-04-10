@@ -17,7 +17,7 @@
                 <form action="{{ route('admin.employees.import') }}" method="POST" enctype="multipart/form-data" class="d-inline">
                     @csrf
                     <input type="file" name="file" class="form-control d-inline w-auto" accept=".xlsx,.xls" required>
-                    <button type="submit" class="btn btn-primary">Импорт из Excel</button>
+                    <button type="submit" class="btn btn-primary">Import from Excel</button>
                 </form>
                 <form action="{{ route('admin.logout') }}" method="POST" class="d-inline">
                     @csrf
@@ -138,38 +138,38 @@
 
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Имя </label>
-                        <input type="text" name="first_name" id="first_name" class="form-control" required>
+                        <label class="form-label">Name </label>
+                        <input type="text" pattern="^[A-Za-zА-Яа-яЁё\s]+$" name="first_name" id="first_name" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Фамилия </label>
-                        <input type="text" name="last_name" id="last_name" class="form-control" required>
+                        <label class="form-label">Second Name </label>
+                        <input type="text" pattern="^[A-Za-zА-Яа-яЁё\s]+$" name="last_name" id="last_name" class="form-control" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Email</label>
                         <input type="email" name="email" id="email" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Должность</label>
+                        <label class="form-label">Position</label>
                         <input type="text" name="position" id="position" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Зарплата</label>
+                        <label class="form-label">Salary</label>
                         <input type="number" step="0.01" name="salary" id="salary" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Дата найма</label>
+                        <label class="form-label">Hiring date</label>
                         <input type="date" name="hire_date" id="hire_date" class="form-control" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Телефон</label>
+                        <label class="form-label">Phone</label>
                         <input   name="phone" type="tel"  pattern="[\+]?[0-9\s\-\(\)]+" id="phone" class="form-control" required>
                     </div>
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
-                    <button type="submit" class="btn btn-success" id="submitBtn">Сохранить</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn">Save</button>
                 </div>
             </form>
         </div>
