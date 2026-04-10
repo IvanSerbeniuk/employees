@@ -77,7 +77,14 @@
             <thead class="table-dark">
             <tr>
                 <th width="40"><input type="checkbox" onclick="toggleAll(this)"></th>
-                <th>Name</th>
+                <th>
+                    <a href="?sort=first_name&dir={{ request('dir') === 'asc' ? 'desc' : 'asc' }}">
+                        Name
+                        @if(request('sort') == 'first_name')
+                            {{ request('dir') == 'asc' ? '↑' : '↓' }}
+                        @endif
+                    </a>
+                </th>
                 <th>Second name</th>
                 <th>Email</th>
                 <th>Position</th>

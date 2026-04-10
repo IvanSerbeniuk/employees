@@ -57,13 +57,33 @@ class EmployeeController extends Controller
         }
 
         // === sorting ===
+        // sorting
         $sort = $request->get('sort', 'id');
-        $direction = $request->get('direction', 'desc');
-        $query->orderBy($sort, $direction);
+        $dir  = $request->get('dir', 'desc');
 
-        $employees = $query->paginate(10)->appends($request->query());
+        $allowedSorts = [
+            'first_name',
+            'last_name',
+            'email',
+            'position',
+            'salary',
+            'hire_date',
+        ];
 
-        return view('admin.employees.index', compact('employees', 'sort', 'direction'));
+        if (!in_array($sort, $allowedSorts)) {
+            $sort = 'id';
+        }
+
+        if (!in_array($dir, ['asc', 'desc'])) {
+            $dir = 'desc';
+        }
+
+        $query->orderBy($sort, $dir);
+
+        $employees = $query->paginate(10)->withQueryString();
+
+        return view('admin.employees.index', compact('employees'));
+//        return view('admin.employees.index', compact('employees', 'sort', 'direction'));
     }
 
     public function create()
